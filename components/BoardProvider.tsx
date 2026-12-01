@@ -1,5 +1,4 @@
 'use client';
-// Composition root for data: store ⇄ localStorage, cross-tab sync, safe dispatch, focus queue.
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode,
 } from 'react';
@@ -11,10 +10,8 @@ import { useToast } from './ToastProvider';
 
 interface BoardContextValue {
   store: Store;
-  /** Dispatches an action; errors are reported as toasts. Returns true on success. */
   dispatch: (action: Action) => boolean;
   undo: () => void;
-  /** Ask the board to focus a card after the next render (keyboard users keep their place). */
   focusCardLater: (id: string) => void;
   takePendingFocus: () => string | null;
 }
@@ -27,7 +24,6 @@ export function useBoardContext() {
   return ctx;
 }
 
-/** Current board state, or null while it is being loaded from localStorage. */
 export function useBoardState(): BoardState | null {
   const { store } = useBoardContext();
   return useSyncExternalStore(store.subscribe, store.getState, () => null);
@@ -39,7 +35,6 @@ export function BoardProvider({ children }: { children: ReactNode }) {
   const [storage] = useState(() => (typeof window === 'undefined' ? null : createStorage()));
   const pendingFocus = useRef<string | null>(null);
 
-  // Load once on the client (localStorage does not exist on the server).
   useEffect(() => {
     if (!storage) return;
     const { state: saved, error } = storage.load();
@@ -47,14 +42,13 @@ export function BoardProvider({ children }: { children: ReactNode }) {
     if (error) toast(error, { type: 'error' });
     if (!saved) storage.save(store.getState()!);
 
-    let skipNextSave = false; // set when the change came from storage itself
+    let skipNextSave = false;
     const unsubscribe = store.subscribe(() => {
       if (skipNextSave) { skipNextSave = false; return; }
       const state = store.getState();
       if (state && !storage.save(state)) toast('Could not save to localStorage — changes will be lost on reload.', { type: 'error' });
     });
 
-    // Sync between tabs: another tab saved the board.
     const onStorage = (e: StorageEvent) => {
       if (e.key !== null && e.key !== storage.key) return;
       const { state } = storage.load();
@@ -66,7 +60,6 @@ export function BoardProvider({ children }: { children: ReactNode }) {
     window.addEventListener('error', onError);
     window.addEventListener('unhandledrejection', onRejection);
 
-    // Debug handle for DevTools (documented in README).
     (window as unknown as { __kanban: unknown }).__kanban = { store, storage };
 
     return () => {

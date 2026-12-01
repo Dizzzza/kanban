@@ -1,4 +1,3 @@
-// Input validation and persisted-state integrity checks (pure, testable in Node).
 import { LIMITS, PRIORITIES, STATE_VERSION, STATUS_IDS, type Priority, type Status } from './constants';
 import type { BoardState, TaskInput } from './tasks';
 
@@ -6,7 +5,6 @@ const TAG_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}-]*$/u;
 
 export type FieldErrors = Partial<Record<keyof TaskInput, string>>;
 
-/** Accepts "a, b, c" or ["a","b"] and returns normalized, unique, lowercase tags. */
 export function parseTags(raw: unknown): { tags: string[]; error: string | null } {
   const list = Array.isArray(raw) ? raw : String(raw ?? '').split(',');
   const tags = [...new Set(list.map((t) => String(t).trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean))];
@@ -25,7 +23,6 @@ export function isValidISODate(value: string): boolean {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
 }
 
-/** Validates raw form input. */
 export function validateTask(input: Record<string, unknown> = {}): { valid: boolean; errors: FieldErrors; value: TaskInput } {
   const errors: FieldErrors = {};
 
@@ -58,7 +55,6 @@ export function validateTask(input: Record<string, unknown> = {}): { valid: bool
   };
 }
 
-/** Structural check for data loaded from localStorage. */
 export function isValidState(data: unknown): data is BoardState {
   const d = data as BoardState | null;
   if (!d || typeof d !== 'object' || d.version !== STATE_VERSION) return false;

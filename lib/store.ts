@@ -1,5 +1,3 @@
-// Observable store: single source of truth + bounded undo history.
-// Framework-agnostic; React reads it through useSyncExternalStore.
 import { reducer, type Action, type BoardState } from './tasks';
 
 export function createStore(initialState: BoardState | null, { historyLimit = 20 } = {}) {
@@ -11,14 +9,12 @@ export function createStore(initialState: BoardState | null, { historyLimit = 20
   return {
     getState: () => state,
 
-    /** Sets state without recording history (initial load, sync from another tab). */
     hydrate(next: BoardState) {
       state = next;
       past = [];
       notify();
     },
 
-    /** Applies an action. Throws on invalid actions (e.g. unknown id) so the UI can report it. */
     dispatch(action: Action) {
       if (!state) throw new Error('Board is not loaded yet.');
       const next = reducer(state, action);

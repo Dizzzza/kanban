@@ -1,5 +1,4 @@
 'use client';
-// Task Details dialog: status change, edit, two-step delete with Undo.
 import { Fragment, useState } from 'react';
 import { STATUSES, isStatus, statusTitle } from '@/lib/constants';
 import type { Task } from '@/lib/tasks';
@@ -17,7 +16,7 @@ export function TaskDetails({ task }: { task: Task }) {
   const overdue = isOverdue(task);
 
   const onDelete = () => {
-    if (!confirmDelete) { setConfirmDelete(true); return; } // two-step confirmation, no blocking confirm()
+    if (!confirmDelete) { setConfirmDelete(true); return; }
     if (!dispatch({ type: 'task/delete', id: task.id })) return;
     nav.board();
     toast(`Deleted “${task.title}”`, { action: { label: 'Undo', onClick: undo } });

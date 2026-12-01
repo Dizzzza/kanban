@@ -1,5 +1,4 @@
 'use client';
-// Toolbar: filter controls + progress stats. Filter state lives in the URL.
 import { useEffect, useRef, useState } from 'react';
 import { LIMITS, PRIORITIES } from '@/lib/constants';
 import { collectTags, computeStats, hasActiveFilters, type Filters } from '@/lib/filters';
@@ -12,7 +11,6 @@ export function Toolbar({ state, filters }: { state: BoardState | null; filters:
   const [q, setQ] = useState(filters.q);
   const debounce = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // URL → input (Back/Forward, "Clear filters"), but never while the user is typing.
   useEffect(() => {
     if (document.activeElement !== searchRef.current) setQ(filters.q);
   }, [filters.q]);

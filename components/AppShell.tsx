@@ -1,5 +1,4 @@
 'use client';
-// Board page shell: toolbar + board stay mounted; route pages render dialogs on top.
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import { parseFilters } from '@/lib/filters';
@@ -15,7 +14,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const filters = parseFilters(params);
   const modalOpen = pathname !== '/';
 
-  // Old hash links (#/task/:id?…) from the vanilla version keep working.
   useEffect(() => {
     if (window.location.hash.startsWith('#/')) router.replace(window.location.hash.slice(1));
   }, [router]);

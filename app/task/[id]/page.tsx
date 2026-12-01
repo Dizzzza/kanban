@@ -1,5 +1,4 @@
 'use client';
-// "/task/:id" — Task Details dialog.
 import { useParams } from 'next/navigation';
 import { useBoardState } from '@/components/BoardProvider';
 import { NotFoundDialog } from '@/components/Modal';

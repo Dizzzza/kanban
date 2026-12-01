@@ -1,5 +1,4 @@
 'use client';
-// Non-blocking feedback messages (aria-live region).
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 
 type ToastType = 'info' | 'success' | 'error';

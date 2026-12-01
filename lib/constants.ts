@@ -1,4 +1,3 @@
-// Domain constants shared by state, validation and views.
 
 export const STATUSES = [
   { id: 'todo', title: 'To Do', hint: 'Tasks not started yet' },

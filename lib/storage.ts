@@ -1,4 +1,3 @@
-// localStorage adapter. Never throws: storage may be disabled, full or corrupted.
 import { STORAGE_KEY } from './constants';
 import type { BoardState } from './tasks';
 import { isValidState } from './validation';
@@ -21,13 +20,11 @@ export function createStorage(backend: Storage | undefined = globalThis.localSto
         if (isValidState(data)) return { state: data, error: null };
         throw new Error('structure check failed');
       } catch (err) {
-        // Keep the broken payload so the user does not silently lose data.
-        try { backend?.setItem(`${key}:corrupt-backup`, raw); } catch { /* ignore */ }
+        try { backend?.setItem(`${key}:corrupt-backup`, raw); } catch { }
         return { state: null, error: `Saved board was corrupted (${(err as Error).message}); a backup was kept and the board was reset.` };
       }
     },
 
-    /** @returns true when saved */
     save(state: BoardState): boolean {
       try {
         backend?.setItem(key, JSON.stringify(state));
@@ -39,7 +36,7 @@ export function createStorage(backend: Storage | undefined = globalThis.localSto
     },
 
     clear() {
-      try { backend?.removeItem(key); } catch { /* ignore */ }
+      try { backend?.removeItem(key); } catch { }
     },
   };
 }

@@ -1,4 +1,3 @@
-// Business logic: pure, immutable state transitions + reducer.
 import { STATE_VERSION, STATUS_IDS, type Priority, type Status } from './constants';
 
 export interface Task {
@@ -9,7 +8,7 @@ export interface Task {
   status: Status;
   priority: Priority;
   tags: string[];
-  dueDate: string; // YYYY-MM-DD or ''
+  dueDate: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -88,10 +87,6 @@ export function deleteTask(state: BoardState, { id }: { id: string }): BoardStat
   };
 }
 
-/**
- * Moves a task to `status` at `index`. The index is interpreted in the target
- * column *after* the task has been removed from its source column.
- */
 export function moveTask(
   state: BoardState,
   { id, status, index = Infinity, now }: { id: string; status: Status; index?: number; now: string },
@@ -103,7 +98,7 @@ export function moveTask(
   const target = [...without[status]];
   const at = clamp(Number.isFinite(index) ? index : target.length, 0, target.length);
 
-  if (task.status === status && state.columns[status].indexOf(id) === at) return state; // no-op
+  if (task.status === status && state.columns[status].indexOf(id) === at) return state;
   target.splice(at, 0, id);
 
   const tasks = task.status === status ? state.tasks : { ...state.tasks, [id]: { ...task, status, updatedAt: now } };

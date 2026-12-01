@@ -1,5 +1,4 @@
 'use client';
-// Board view: columns and cards rendered from state; ‹ › buttons move cards between columns.
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { STATUSES, STATUS_IDS } from '@/lib/constants';
@@ -9,7 +8,6 @@ import { cx, formatDate, isOverdue, todayISO } from '@/lib/utils';
 import { useBoardContext } from './BoardProvider';
 import { useNav } from './useNav';
 
-/** Focusable element of a card (its title link). */
 export const cardFocusSelector = (id: string) => `.card[data-task-id="${CSS.escape(id)}"] .card__title`;
 
 export function Board({ state, filters, modalOpen }: { state: BoardState; filters: Filters; modalOpen: boolean }) {
@@ -18,7 +16,6 @@ export function Board({ state, filters, modalOpen }: { state: BoardState; filter
   const boardRef = useRef<HTMLDivElement>(null);
   const today = todayISO();
 
-  // Keep the user's place: focus the card that was just moved / created.
   useEffect(() => {
     if (modalOpen) return;
     const id = takePendingFocus();

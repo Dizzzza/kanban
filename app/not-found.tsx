@@ -1,5 +1,4 @@
 'use client';
-// Any unknown URL: show a "Not found" dialog over the board.
 import { usePathname } from 'next/navigation';
 import { NotFoundDialog } from '@/components/Modal';
 

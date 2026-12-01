@@ -1,5 +1,4 @@
 'use client';
-// Navigation helpers: every route change keeps the active filters in the query string.
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useMemo } from 'react';
 import { filterQueryString } from '@/lib/filters';
@@ -18,7 +17,6 @@ export function useNav() {
       edit: (id: string) => push(`/task/${encodeURIComponent(id)}/edit${qs()}`),
       create: (status?: string) => push(`/new${qs({ status })}`),
       taskHref: (id: string) => `/task/${encodeURIComponent(id)}${qs()}`,
-      /** replace=true updates the URL without adding a history entry (used while typing). */
       setFilter: (name: string, value: string, { replace = false } = {}) => {
         const url = `${pathname}${qs({ [name]: value })}`;
         if (replace) router.replace(url, { scroll: false }); else push(url);

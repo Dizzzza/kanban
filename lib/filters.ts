@@ -1,4 +1,3 @@
-// Master's extension: advanced filtering whose state lives in the URL query string.
 import { LIMITS, PRIORITIES, STATUS_IDS, type Priority, type Status } from './constants';
 import type { BoardState, Task } from './tasks';
 import { isOverdue, todayISO } from './utils';
@@ -17,7 +16,6 @@ export interface Filters {
 
 type QueryLike = { get(name: string): string | null };
 
-/** Normalizes untrusted query params into a filter object. */
 export function parseFilters(query: QueryLike): Filters {
   const priority = query.get('priority');
   const due = query.get('due');
@@ -29,7 +27,6 @@ export function parseFilters(query: QueryLike): Filters {
   };
 }
 
-/** Returns a query string ("?…" or "") keeping only filter params — filters survive navigation. */
 export function filterQueryString(query: QueryLike, overrides: Record<string, string | undefined> = {}): string {
   const params = new URLSearchParams();
   for (const k of FILTER_KEYS) {

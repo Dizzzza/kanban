@@ -1,4 +1,3 @@
-// Demo content for the first launch (used only when localStorage is empty).
 import type { Priority, Status } from './constants';
 import { addTask, createEmptyState, type BoardState } from './tasks';
 import { addDays, createId, todayISO } from './utils';

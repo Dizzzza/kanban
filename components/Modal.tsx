@@ -1,5 +1,4 @@
 'use client';
-// Accessible dialog: focus on open, focus trap, backdrop close, focus restore on close.
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '@/lib/utils';
 import { cardFocusSelector } from './Board';
@@ -11,7 +10,6 @@ interface ModalProps {
   title: ReactNode;
   children: ReactNode;
   wide?: boolean;
-  /** Card to focus when the dialog closes and the previously focused element is gone. */
   returnFocusTaskId?: string;
 }
 
@@ -28,7 +26,6 @@ export function Modal({ title, children, wide = false, returnFocusTaskId }: Moda
     }
     return () => {
       document.body.classList.remove('has-modal');
-      // Defer: the next dialog (e.g. details → edit) may already be mounting.
       requestAnimationFrame(() => {
         if (document.querySelector('.dialog')) return;
         if (before?.isConnected && before !== document.body) { before.focus(); return; }

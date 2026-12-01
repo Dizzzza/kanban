@@ -1,11 +1,9 @@
-// Small framework-free helpers.
 import type { Task } from './tasks';
 
 export const createId = (): string =>
   globalThis.crypto?.randomUUID?.() ??
   `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-/** Local date as YYYY-MM-DD (no timezone shift). */
 export const todayISO = (date = new Date()): string => {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;

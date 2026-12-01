@@ -1,5 +1,4 @@
 'use client';
-// Add Task / Edit Task dialog. Validation errors are shown in place; input is preserved.
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { LIMITS, PRIORITIES, STATUSES, isStatus } from '@/lib/constants';
 import type { Task } from '@/lib/tasks';
@@ -30,7 +29,6 @@ export function TaskForm({ mode, task, defaultStatus }: { mode: 'new' | 'edit'; 
     tags: task?.tags.join(', ') ?? '',
   };
 
-  // After a failed submit, move focus to the first invalid field.
   useEffect(() => {
     if (submitCount) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [submitCount]);
@@ -54,7 +52,6 @@ export function TaskForm({ mode, task, defaultStatus }: { mode: 'new' | 'edit'; 
     }
   };
 
-  // Clear a field's error as soon as the user edits it.
   const clearError = (name: FieldName) => errors[name] && setErrors(({ [name]: _, ...rest }) => rest);
 
   const field = (name: FieldName, label: ReactNode, control: (a11y: object) => ReactNode, hint = '') => (
