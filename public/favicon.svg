@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Kanban-доска">
+  <!-- Фон -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#1F2A44"/>
+
+  <!-- Колонка 1: To Do -->
+  <rect x="24" y="28" width="22" height="16" rx="5" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="24" y="50" width="22" height="16" rx="5" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="24" y="72" width="22" height="16" rx="5" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Колонка 2: In Progress -->
+  <rect x="53" y="28" width="22" height="16" rx="5" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="53" y="50" width="22" height="16" rx="5" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Колонка 3: Done -->
+  <rect x="82" y="28" width="22" height="16" rx="5" fill="#4ADE80"/>
+
+  <!-- Линия «доски» -->
+  <rect x="24" y="98" width="80" height="4" rx="2" fill="#FFFFFF" opacity="0.25"/>
+</svg>
